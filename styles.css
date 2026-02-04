@@ -1,0 +1,423 @@
+/* =========================
+   1. YLEISET PERUSASETUKSET
+========================= */
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #111440;
+    color: #e0e0e0;
+}
+
+main {
+    flex: 1;
+}
+
+/* =========================
+   2. NAVBAR
+========================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1c1c2e;
+    padding: 20px 50px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    border-bottom: 2px solid #3f51b5;
+}
+
+.navbar-logo a {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.navbar a:hover {
+    background-color: #3f51b5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   3. YLEISET SISÄLTÖASETUKSET
+========================= */
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+}
+
+/* =========================
+   4. ETUSIVU
+========================= */
+
+.main-title {
+    text-align: center;
+    font-size: 2.5em;
+    margin-top: 40px;
+    color: #ffffff;
+}
+
+.intro {
+    text-align: center;
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+/* Tapahtuman tiedot (ei laatikkoa) */
+.event-details {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.event-details h2 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #3f51b5;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.event-details p {
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+/* Kuvat */
+.event-image {
+    text-align: center;
+    margin: 30px auto;
+}
+
+.event-image img {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+.additional-images {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.additional-images img {
+    width: calc(33% - 10px);
+    max-width: 250px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* =========================
+   5. ESIINTYJÄT
+========================= */
+
+.performers {
+    max-width: 900px;
+    margin: 50px auto;
+    text-align: center;
+}
+
+.performer-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.performer-card {
+    background-color: #1c1c2e;
+    border-radius: 12px;
+    padding: 15px;
+    max-width: 250px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: transform 0.2s;
+}
+
+.performer-card:hover {
+    transform: translateY(-5px);
+}
+
+.performer-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.performer-card h3 {
+    margin: 10px 0 5px;
+}
+
+/* =========================
+   6. LOMAKKEET (Yleiset)
+========================= */
+
+input, textarea {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.12);
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.08),
+        rgba(255,255,255,0.03)
+    );
+
+    color: #ffffff;
+    width: 100%;
+    font-size: 0.95em;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    background: linear-gradient(
+        145deg,
+        rgba(92,99,242,0.15),
+        rgba(63,81,181,0.08)
+    );
+    border-color: #5c63f2;
+}
+
+
+button {
+    padding: 12px;
+    background-color: #3f51b5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* =========================
+   7. LOGIN & REGISTER
+========================= */
+
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.login-card {
+    max-width: 420px;
+    width: 100%;
+    background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    backdrop-filter: blur(6px);
+    text-align: center;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: none;
+}
+
+/* =========================
+   8. YHTEYSTIEDOT (contact.php)
+========================= */
+
+.contact-card {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #1c1c2e;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    text-align: center;
+}
+
+.contact-form {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-form label {
+    text-align: left;
+}
+
+/* =========================
+   9. PROFIILI
+========================= */
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* =========================
+   10. FOOTER
+========================= */
+
+footer {
+    position: relative;
+    background-color: #1c1c2e;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9em;
+}
+
+.social-icons img {
+    width: 32px;
+    margin: 0 8px;
+    transition: transform 0.2s;
+}
+
+.social-icons img:hover {
+    transform: scale(1.1);
+}
+
+/* Scroll to top */
+#scrollTopBtn {
+    position: absolute;
+    right: 20px;
+    bottom: 15px;
+    width: 48px;
+    height: 48px;
+    background-color: #3f51b5;
+    color: #fff;
+    font-size: 24px;
+    text-align: center;
+    line-height: 48px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+#scrollTopBtn:hover {
+    background-color: #5c63f2;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   11. RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+    .additional-images img {
+        width: 80%;
+        margin-bottom: 20px;
+    }
+
+    .performer-cards {
+        flex-direction: column;
+    }
+}
+
+/* ETUSIVU RESPONSIVE PARANNUKSET */
+
+/* Event-details pienemmillä näytöillä */
+@media (max-width: 768px) {
+    .event-details {
+        padding: 0 15px;
+        margin: 30px 10px;
+    }
+    
+    .event-details h2 {
+        font-size: 1.5em;
+    }
+
+    .main-title {
+        font-size: 2em;
+    }
+
+    .intro {
+        font-size: 1em;
+        margin-bottom: 30px;
+    }
+
+    /* Lisäkuvat pienemmillä näytöillä */
+    .additional-images img {
+        width: 90%;
+        margin-bottom: 15px;
+    }
+
+    /* Esiintyjät-kortit responsiivisemmaksi */
+    .performer-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .performer-card {
+        max-width: 90%;
+        padding: 12px;
+    }
+
+    .event-image img {
+        max-width: 100%;
+    }
+}
+
+/* Erittäin pienet näytöt (puhelimet) */
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 1.8em;
+    }
+
+    .intro {
+        font-size: 0.95em;
+    }
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .navbar a {
+        margin-left: 15px;
+        padding: 6px 10px;
+        font-size: 0.9em;
+    }
+
+    .event-details h2 {
+        font-size: 1.3em;
+    }
+
+    .event-details p {
+        font-size: 1em;
+    }
+}
+
