@@ -37,9 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-    <meta charset="UTF-8">
     <title>Rekisteröidy</title>
-    <link rel="stylesheet" href="styles.css">
+    <?php include "includes/head.php"; ?>
 </head>
 <body>
 
@@ -87,7 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </main>
 
 
-
 <?php include "includes/footer.php"; ?>
+<script src="javascript.js"></script>
 </body>
 </html>

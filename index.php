@@ -5,10 +5,8 @@ require_once "config/db.php";
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-    <meta charset="UTF-8">
     <title>Musiikkitapahtuma</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <?php include "includes/head.php"; ?>
 </head>
 <body class="homepage">
 
@@ -21,16 +19,15 @@ require_once "config/db.php";
 <div class="event-background">
     <div class="container">
 
-    <!-- Tapahtuman otsikko -->
+    <!-- otsikko -->
     <h1 class="main-title">Band Night Kulttuuritalo 2026</h1>
 
-    <!-- Intro teksti -->
+    <!-- tarkempi esittely -->
     <p class="intro">
         Band Night Kulttuuritalo on yhden illan jokavuotinen musiikkitapahtuma, jossa paikalliset artistit
         esiintyvät Helsingin kulttuuritalolla.
     </p>
 
-    <!-- Tapahtuman tiedot + lisätieto yhdistetty, ilman laatikoita -->
    <section class="event-details">
     <h2>Tapahtuman tiedot</h2>
     <p>📅 <strong>Päivämäärä:</strong> 15.6.2026</p>
@@ -41,7 +38,6 @@ require_once "config/db.php";
     <h2>Lisätietoa tapahtumasta</h2>
     <p>🎸🎤🎧 Tapahtumassa kuullaan rockia, poppia ja elektronista musiikkia. Musiikkia laidasta laitaan. Tervetuloa mukaan!</p>
 </section>
-
 
 
     <!-- Etusivun kuva -->
@@ -60,14 +56,14 @@ require_once "config/db.php";
 <section class="performers">
     <h2>Esiintyjät</h2>
     <div class="performer-cards">
-        <!-- Artisti 1 -->
+        <!-- artisti 1-->
         <div class="performer-card">
             <img src="images/artisti1.jpg" alt="Artistin 1 kuva">
             <h3>James</h3>
             <p>Nuori tulokas, taitava laulaja ja todellinen esiintyjä!</p>
         </div>
 
-        <!-- Artisti 2 -->
+        <!-- artisti 2 -->
         <div class="performer-card">
             <img src="images/artisti2.jpg" alt="Artistin 2 kuva">
             <h3>Anna</h3>
@@ -77,7 +73,7 @@ require_once "config/db.php";
 </section>
 
 
-    <!-- Google Maps -->
+    <!-- google maps kartta -->
     <section class="event-info">
         <h2>Kulttuuritalon sijainti</h2>
         <iframe
@@ -93,5 +89,6 @@ require_once "config/db.php";
 </main>
 
 <?php include "includes/footer.php"; ?>
-<body class="homepage">
+<script src="javascript.js"></script>
+</body>
 </html>

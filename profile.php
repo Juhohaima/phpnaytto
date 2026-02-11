@@ -27,7 +27,7 @@ $is_registered = mysqli_num_rows($result_reg) > 0;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Profiilikuvan lataus
-    if (isset($_FILES['profile_image'])) {
+    if (isset($_FILES['profile_image']) && $_FILES['profile_image']['name'] != "") {
         $file = $_FILES['profile_image'];
         $allowed = ['jpg','jpeg','png','gif'];
         $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
@@ -49,9 +49,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // Käyttäjätunnuksen ja sähköpostin päivitys
+    if (isset($_POST['update_profile'])) {
+        $new_username = mysqli_real_escape_string($conn, $_POST['username']);
+        $new_email = mysqli_real_escape_string($conn, $_POST['email']);
+
+        // Tarkistetaan ettei käyttäjätunnus tai sähköposti ole jo käytössä
+        $check_user = mysqli_query($conn, "SELECT id FROM users WHERE username='$new_username' AND id!='$user_id'");
+        $check_email = mysqli_query($conn, "SELECT id FROM users WHERE email='$new_email' AND id!='$user_id'");
+
+        if (mysqli_num_rows($check_user) > 0) {
+            $info = "Käyttäjätunnus on jo käytössä.";
+        } elseif (mysqli_num_rows($check_email) > 0) {
+            $info = "Sähköposti on jo käytössä.";
+        } else {
+            mysqli_query($conn, "UPDATE users SET username='$new_username', email='$new_email' WHERE id='$user_id'");
+            $user['username'] = $new_username;
+            $user['email'] = $new_email;
+            $info = "Profiilitiedot päivitetty!";
+        }
+    }
+
     // Ilmoittaudu tapahtumaan
     if (isset($_POST['register']) && !$is_registered) {
         mysqli_query($conn, "INSERT INTO registrations (user_id) VALUES ('$user_id')");
+        mysqli_query($conn, "UPDATE users SET attending=1 WHERE id='$user_id'");
         $is_registered = true;
         $info = "Olet ilmoittautunut tapahtumaan!";
     }
@@ -59,6 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Peruuta ilmoittautuminen
     if (isset($_POST['cancel']) && $is_registered) {
         mysqli_query($conn, "DELETE FROM registrations WHERE user_id='$user_id'");
+        mysqli_query($conn, "UPDATE users SET attending=0 WHERE id='$user_id'");
         $is_registered = false;
         $info = "Ilmoittautuminen peruttu.";
     }
@@ -68,9 +91,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-    <meta charset="UTF-8">
     <title>Profiili</title>
-    <link rel="stylesheet" href="styles.css">
+    <?php include "includes/head.php"; ?>
 </head>
 <body>
 
@@ -83,18 +105,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="info-box"><?php echo $info; ?></div>
     <?php endif; ?>
 
-    <!-- Profiilitiedot -->
-    <div style="max-width:400px; margin:20px auto; padding:20px; background-color:#1f1f1f; border-radius:8px; text-align:center;">
+    <!-- Profiilitiedot ja päivitys -->
+    <form method="post" enctype="multipart/form-data" style="max-width:400px; margin:20px auto; padding:20px; background-color:#1f1f1f; border-radius:8px; text-align:center;">
         <img src="images/<?php echo $user['profile_image']; ?>" alt="Profiilikuva" style="width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
-        <p><strong>Käyttäjätunnus:</strong> <?php echo htmlspecialchars($user['username']); ?></p>
-        <p><strong>Sähköposti:</strong> <?php echo htmlspecialchars($user['email']); ?></p>
 
-        <!-- Profiilikuvan latauslomake -->
-        <form method="post" enctype="multipart/form-data" style="margin-top:15px;">
-            <input type="file" name="profile_image" required>
-            <button type="submit">Lataa profiilikuva</button>
-        </form>
-    </div>
+        <p><strong>Käyttäjätunnus:</strong></p>
+        <input type="text" name="username" value="<?php echo htmlspecialchars($user['username']); ?>" required style="width:90%; margin-bottom:10px;">
+
+        <p><strong>Sähköposti:</strong></p>
+        <input type="email" name="email" value="<?php echo htmlspecialchars($user['email']); ?>" required style="width:90%; margin-bottom:10px;">
+
+        <p><strong>Profiilikuva:</strong></p>
+        <input type="file" name="profile_image">
+
+        <button type="submit" name="update_profile" style="margin-top:10px;">Päivitä profiili</button>
+    </form>
 
     <!-- Tapahtuma-ilmoittautuminen -->
     <form method="post" style="max-width:400px; margin:20px auto; padding:20px; background-color:#1f1f1f; border-radius:8px; text-align:center;">
@@ -111,5 +136,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </main>
 
 <?php include "includes/footer.php"; ?>
+<script src="javascript.js"></script>
 </body>
 </html>

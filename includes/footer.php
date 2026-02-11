@@ -1,7 +1,7 @@
 <footer>
     <p>&copy; Band Night Kulttuuritalo 2026 Kaikki oikeudet pidätetään.</p>
 
-    <!-- Some-logot -->
+    <!-- some logot -->
 
    <div class="social-icons">
     <a href="https://www.facebook.com">
@@ -14,7 +14,7 @@
         <img src="images/uustwitter.png" alt="Twitter">
     </a>
 
-     <!-- Ylös-nuoli -->
+     <!-- ylös nuoli oikealla -->
 <a href="#" id="scrollTopBtn" title="Takaisin ylös">&#8679;</a>
 
 </div>

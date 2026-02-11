@@ -1,12 +1,9 @@
-/* =========================
-   1. YLEISET PERUSASETUKSET
-========================= */
+/*Yleiset asetukset */
 
 html, body {
     height: 100%;
     margin: 0;
 }
-
 body {
     display: flex;
     flex-direction: column;
@@ -19,9 +16,12 @@ main {
     flex: 1;
 }
 
-/* =========================
-   2. NAVBAR
-========================= */
+/* scrollbar pois */
+body::-webkit-scrollbar {
+    display: none;
+}
+
+/* navbar*/
 
 .navbar {
     display: flex;
@@ -33,6 +33,7 @@ main {
     border-bottom: 2px solid #3f51b5;
 }
 
+/* iso teksit nav barissa vasemmalla */
 .navbar-logo a {
     font-size: 1.8em;
     font-weight: 700;
@@ -41,12 +42,14 @@ main {
     text-decoration: none;
 }
 
+/* nav bar linkit */
 .navbar-links {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
 }
 
+/* tekstit */
 .navbar a {
     color: #ffffff;
     text-decoration: none;
@@ -57,15 +60,32 @@ main {
     transition: all 0.3s ease;
 }
 
+/* hover efekti */
 .navbar a:hover {
     background-color: #3f51b5;
     transform: translateY(-2px);
     box-shadow: 0 4px 6px rgba(0,0,0,0.3);
 }
 
-/* =========================
-   3. YLEISET SISÄLTÖASETUKSET
-========================= */
+
+/* hamburger piilotettu */
+.navbar-toggle {
+    display: none;
+}
+
+.navbar-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggle {
+    display: none;
+    cursor: pointer;
+}
 
 .container {
     max-width: 900px;
@@ -73,14 +93,14 @@ main {
     padding: 20px;
 }
 
+/* keskitetyt otsikot */
 h2 {
     text-align: center;
 }
 
-/* =========================
-   4. ETUSIVU
-========================= */
+/* etusivu */
 
+/* iso teksi Band Night Kulttuuritalo... */
 .main-title {
     text-align: center;
     font-size: 2.5em;
@@ -88,6 +108,7 @@ h2 {
     color: #ffffff;
 }
 
+/* tekstit keskelle */
 .intro {
     text-align: center;
     font-size: 1.2em;
@@ -95,13 +116,14 @@ h2 {
     line-height: 1.6;
 }
 
-/* Tapahtuman tiedot (ei laatikkoa) */
+/* tapahtuman tiedot asettelu*/
 .event-details {
     max-width: 800px;
     margin: 40px auto;
     padding: 0 20px;
 }
 
+/* tapahtuman tiedot*/
 .event-details h2 {
     font-size: 1.8em;
     margin-bottom: 15px;
@@ -110,12 +132,13 @@ h2 {
     padding-bottom: 5px;
 }
 
+/* lisätietoja tapahtumasta */
 .event-details p {
     font-size: 1.1em;
     line-height: 1.6;
 }
 
-/* Kuvat */
+/* kuvat */
 .event-image {
     text-align: center;
     margin: 30px auto;
@@ -141,9 +164,7 @@ h2 {
     box-shadow: 0 4px 12px rgba(0,0,0,0.4);
 }
 
-/* =========================
-   5. ESIINTYJÄT
-========================= */
+/* esiintyjät */
 
 .performers {
     max-width: 900px;
@@ -158,6 +179,7 @@ h2 {
     flex-wrap: wrap;
 }
 
+/* esiintjä kortit */
 .performer-card {
     background-color: #1c1c2e;
     border-radius: 12px;
@@ -180,9 +202,7 @@ h2 {
     margin: 10px 0 5px;
 }
 
-/* =========================
-   6. LOMAKKEET (Yleiset)
-========================= */
+/* yhteystiedot sivun lomake */
 
 input, textarea {
     padding: 12px;
@@ -199,6 +219,7 @@ input, textarea {
     width: 100%;
     font-size: 0.95em;
     transition: background 0.2s, border-color 0.2s;
+    resize: none;
 }
 
 input:focus,
@@ -212,7 +233,7 @@ textarea:focus {
     border-color: #5c63f2;
 }
 
-
+/* lähetä viesti nappi */
 button {
     padding: 12px;
     background-color: #3f51b5;
@@ -223,10 +244,31 @@ button {
     font-weight: bold;
 }
 
-/* =========================
-   7. LOGIN & REGISTER
-========================= */
+/* yhteystiedot kortti */
+.contact-card {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #1c1c2e;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    text-align: center;
+}
 
+.contact-form {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-form label {
+    text-align: left;
+}
+
+/* login ja register */
+
+/* laatikon asettelu */
 .login-page {
     display: flex;
     justify-content: center;
@@ -252,35 +294,9 @@ button {
     background: none;
 }
 
-/* =========================
-   8. YHTEYSTIEDOT (contact.php)
-========================= */
+/* profiili */
 
-.contact-card {
-    max-width: 600px;
-    margin: 40px auto;
-    padding: 30px;
-    background-color: #1c1c2e;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-    text-align: center;
-}
-
-.contact-form {
-    margin-top: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.contact-form label {
-    text-align: left;
-}
-
-/* =========================
-   9. PROFIILI
-========================= */
-
+/* profiilikuva */
 .profile-image {
     width: 120px;
     height: 120px;
@@ -288,9 +304,7 @@ button {
     object-fit: cover;
 }
 
-/* =========================
-   10. FOOTER
-========================= */
+/* footer */
 
 footer {
     position: relative;
@@ -300,17 +314,19 @@ footer {
     font-size: 0.9em;
 }
 
+/* ikonit */
 .social-icons img {
     width: 32px;
     margin: 0 8px;
     transition: transform 0.2s;
 }
 
+/* hover efekti ikoneille */
 .social-icons img:hover {
     transform: scale(1.1);
 }
 
-/* Scroll to top */
+/* nappi josta pääsee sivun alkuun */
 #scrollTopBtn {
     position: absolute;
     right: 20px;
@@ -327,97 +343,212 @@ footer {
     transition: 0.2s;
 }
 
+/* hover efekti */
 #scrollTopBtn:hover {
     background-color: #5c63f2;
     transform: translateY(-3px);
 }
 
-/* =========================
-   11. RESPONSIVE
-========================= */
+/* admin sivu */
+.admin-page .page-title {
+    text-align: center;
+    font-size: 2em;
+    margin: 40px 0 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.admin-table th, .admin-table td {
+    padding: 12px 10px;
+    text-align: left;
+}
+
+.admin-table th {
+    background-color: #1c1c2e;
+    border-bottom: 2px solid #3f51b5;
+}
+
+.admin-table td {
+    background-color: #1c1c2e;
+    border-radius: 8px;
+}
+
+.admin-table input.input-small {
+    width: 130px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background-color: rgba(255,255,255,0.05);
+    color: #fff;
+}
+
+.admin-table select {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background-color: rgba(255,255,255,0.05);
+    color: #fff;
+}
+
+.actions button {
+    margin-right: 5px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-save {
+    background-color:  #1c1c2e;;
+    color: #fff;
+}
+
+.btn-save:hover {
+    background-color:  #1c1c2e;
+}
+
+.btn-delete {
+    background-color: #f44336;
+    color: #fff;
+}
+
+.btn-delete:hover {
+    background-color: #e57373;
+}
+
+.info-box {
+    padding: 12px 20px;
+    margin: 15px 0;
+    border-left: 5px solid;
+    border-radius: 6px;
+    background-color: rgba(255,255,255,0.05);
+}
+
+.info-box.success {
+    border-color: #4caf50;
+}
+
+.info-box.error {
+    border-color: #ff6b6b;
+}
+
+.mobile-menu-links {
+    display: none;
+}
+
+/* responsiivisuus */
 
 @media (max-width: 768px) {
-    .additional-images img {
-        width: 80%;
-        margin-bottom: 20px;
+
+    .desktop-links {
+        display: none;
     }
 
-    .performer-cards {
+    .navbar-toggle {
+        display: block;
+        cursor: pointer;
+    }
+
+    .mobile-menu-links {
+        display: none;
         flex-direction: column;
+        background-color: #1c1c2e;
+        width: 100%;
+    }
+
+    .mobile-menu-links a {
+        color: white;
+        padding: 15px;
+        text-align: center;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        text-decoration: none;
+    }
+
+    .mobile-menu-links.active {
+        display: flex;
     }
 }
 
-/* ETUSIVU RESPONSIVE PARANNUKSET */
-
-/* Event-details pienemmillä näytöillä */
 @media (max-width: 768px) {
-    .event-details {
-        padding: 0 15px;
-        margin: 30px 10px;
+    .navbar-logo a {
+        font-size: 1.2em; /* pienempi nav barin teksti mobiilikoossa */
     }
+}
+
+/* admin sivun responsiivisuus */
+@media (max-width: 768px) {
     
-    .event-details h2 {
+    /* Pienempi otsikko mobiilissa */
+    .admin-page .page-title {
         font-size: 1.5em;
+        margin: 20px 0 15px;
     }
 
-    .main-title {
-        font-size: 2em;
+    .table-container {
+        overflow-x: auto;
+        margin-top: 15px;
     }
 
-    .intro {
-        font-size: 1em;
-        margin-bottom: 30px;
+    .admin-table {
+        width: 100%;
+        display: block;
     }
 
-    /* Lisäkuvat pienemmillä näytöillä */
-    .additional-images img {
-        width: 90%;
+    .admin-table thead, 
+    .admin-table tbody, 
+    .admin-table th, 
+    .admin-table td, 
+    .admin-table tr {
+        display: block;
+    }
+
+    .admin-table tr {
         margin-bottom: 15px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding-bottom: 10px;
     }
 
-    /* Esiintyjät-kortit responsiivisemmaksi */
-    .performer-cards {
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
+    .admin-table th {
+        display: none;
     }
 
-    .performer-card {
-        max-width: 90%;
-        padding: 12px;
+    .admin-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        margin-bottom: 5px;
     }
 
-    .event-image img {
-        max-width: 100%;
-    }
-}
-
-/* Erittäin pienet näytöt (puhelimet) */
-@media (max-width: 480px) {
-    .main-title {
-        font-size: 1.8em;
-    }
-
-    .intro {
-        font-size: 0.95em;
+    .admin-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 45%;
+        padding-left: 10px;
+        font-weight: bold;
+        text-align: left;
     }
 
-    .navbar {
-        padding: 15px 20px;
-    }
-
-    .navbar a {
-        margin-left: 15px;
-        padding: 6px 10px;
+    .admin-table input.input-small,
+    .admin-table select {
+        width: 100%;
+        margin-bottom: 8px;
         font-size: 0.9em;
     }
 
-    .event-details h2 {
-        font-size: 1.3em;
-    }
-
-    .event-details p {
-        font-size: 1em;
+    .actions button {
+        width: 48%;
+        margin-bottom: 5px;
+        font-size: 0.9em;
     }
 }
-

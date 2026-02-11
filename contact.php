@@ -5,9 +5,8 @@ session_start();
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-    <meta charset="UTF-8">
     <title>Yhteystiedot</title>
-    <link rel="stylesheet" href="styles.css">
+      <?php include "includes/head.php"; ?>
 </head>
 <body>
 
@@ -45,5 +44,6 @@ session_start();
 </main>
 
 <?php include "includes/footer.php"; ?>
+<script src="javascript.js"></script>
 </body>
 </html>
